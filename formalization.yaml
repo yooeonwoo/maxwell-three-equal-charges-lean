@@ -1,0 +1,192 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Maxwell's Conjecture for Three Point Charges of Equal Magnitudes (Tsai 2015) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization proving Ya-Lun Tsai's 2015 theorem
+    for Maxwell's conjecture in the case of three point charges of equal magnitudes in R^3:
+    for any three distinct point charges a_0, a_1, a_2 in R^3 with nonzero strengths satisfying
+    |q_0| = |q_1| = |q_2|, if every critical point of the Coulomb potential V(x) = sum_j q_j / ||x - a_j||
+    is non-degenerate, then there are at most (3 - 1)^2 = 4 equilibria. The general Maxwell
+    conjecture for n >= 5 is false (Arathoon, Ball, and Kvalheim 2026); this repository proves
+    only the three-equal-magnitude case matching Arxiv.«2607.27197».maxwell_conjecture.variants.three_equal_magnitudes
+    from google-deepmind/formal-conjectures verbatim. The complete proof combines three modular
+    components developed via Open Math Agents: (1) the 3D-to-planar reduction and collinear bound
+    by Brandon Yee (@brandonyee-cs, PR #4101), (2) the mixed-sign planar bound (ratio 1:1:-1) via
+    a proper local-diffeomorphism covering map by Pedro Bessa (@nijv, PR #18825), and (3) the
+    equal-sign planar bound (ratio 1:1:1) via a degree-34 eliminant polynomial, 109 integer
+    Bernstein sign certificates, and Descartes' rule of signs by Eonwoo Yoo (@yooeonwoo, PR #26131),
+    assembled and verified on Lean 4.35.0-rc2 using only the three standard Lean axioms.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+    - name: "Pedro Bessa"
+      github: "nijv"
+    - name: "Brandon Yee"
+      github: "brandonyee-cs"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+
+classification:
+  arxiv: ["math-ph", "math.AP", "math.AG"]
+  msc2020: ["31B05", "78A30", "14P10"]
+
+sources:
+  - title: "Maxwell's conjecture on three point charges with equal magnitudes"
+    authors:
+      - "Ya-Lun Tsai"
+    id: "doi:10.1016/j.physd.2015.07.007"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.physd.2015.07.007"
+    relationship: "adapts"
+    note: >-
+      Proves that three point charges of equal magnitudes in R^3 admit at most four equilibria.
+      This Lean 4 formalization proves the exact theorem statement in google-deepmind/formal-conjectures
+      by combining a 3D-to-planar reduction (collinear case solved directly), a covering-map degree
+      proof for the mixed-sign planar case (1:1:-1), and a degree-34 eliminant polynomial with
+      integer Bernstein certificates and Descartes' rule of signs for the equal-sign planar case (1:1:1).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The Maxwell Conjecture is False"
+    authors:
+      - "Philip Arathoon"
+      - "Gavin Ball"
+      - "Matthew D. Kvalheim"
+    id: "arxiv:2607.27197"
+    type: "paper"
+    location: "https://arxiv.org/abs/2607.27197"
+    relationship: "background"
+    note: >-
+      Disproves the general Maxwell conjecture for five and more point charges and motivates the
+      FormalConjectures file Arxiv/2607.27197/MaxwellConjecture.lean where the three-equal-magnitudes
+      positive case is also stated.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Mystery of point charges"
+    authors:
+      - "Andrei Gabrielov"
+      - "Dmitry Novikov"
+      - "Boris Shapiro"
+    id: "doi:10.1112/plms/pdm012"
+    type: "paper"
+    location: "https://doi.org/10.1112/plms/pdm012"
+    relationship: "background"
+    note: >-
+      Modern rigorous formulation of Maxwell's conjecture on critical points of Coulomb potentials.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A Treatise on Electricity and Magnetism"
+    authors:
+      - "James Clerk Maxwell"
+    id: "Maxwell-1873"
+    type: "book"
+    location: "https://en.wikipedia.org/wiki/A_Treatise_on_Electricity_and_Magnetism"
+    relationship: "background"
+    note: >-
+      Original 1873 treatise (§113) discussing equilibrium points of electrostatic fields of n point charges.
+    license: "public-domain"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Arxiv/2607.27197/MaxwellConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      The theorem statement Arxiv.«2607.27197».maxwell_conjecture.variants.three_equal_magnitudes
+      and supporting definitions (potential, HasNondegenerateHessianAt, equilibria) match
+      google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/4101"
+    relationship: "adapts"
+    note: >-
+      MaxwellThreeEqualCharges/Reduction.lean adapts the 3D-to-planar reduction and collinear proof
+      authored by Brandon Yee (@brandonyee-cs) in lefttosolve2/open-math-agents PR #4101
+      (commit a175cdcbf694592cc8a5ce2d132578425e051f30).
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/18825"
+    relationship: "adapts"
+    note: >-
+      MaxwellThreeEqualCharges/MixedSignsH2.lean adapts the mixed-sign planar proof (ratio 1:1:-1)
+      authored by Pedro Bessa (@nijv) in lefttosolve2/open-math-agents PR #18825
+      (commit e6746d464456d236e4178a49c0f0bfaacdaa49a0).
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/26131"
+    relationship: "adapts"
+    note: >-
+      MaxwellThreeEqualCharges/EqualSignsH1.lean incorporates the equal-sign planar proof (ratio 1:1:1)
+      authored by Eonwoo Yoo (@yooeonwoo) in lefttosolve2/open-math-agents PR #26131
+      (commit 9bd83cbce1833d2836ff206315f72da2c771504b).
+
+status:
+  scope: >-
+    Proves Arxiv.«2607.27197».maxwell_conjecture.variants.three_equal_magnitudes in full without
+    sorry, native_decide, or custom axioms: three distinct point charges in R^3 of equal nonzero
+    magnitudes whose Coulomb potential has only non-degenerate equilibria admit at most 4 equilibria.
+    Does not address the open unequal-magnitude three-charge case or general n.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra", "gemini-4-neon", "claude-opus-5-5"]
+      framework: "Open Math Agents (lefttosolve.com) and Orca multi-agent orchestration"
+      tool_setup: >-
+        Collaborative AI-assisted Lean 4 formalization combining three components:
+        (1) 3D-to-planar reduction R1 by Brandon Yee (@brandonyee-cs, Claude Code / claude-opus-5-5, OMA PR #4101);
+        (2) mixed-sign planar proof R1.H2 by Pedro Bessa (@nijv, Antigravity / Gemini 4 Neon, OMA PR #18825);
+        (3) equal-sign planar proof R1.H1 (degree-34 eliminant + 109 integer Bernstein certificates + Descartes' rule)
+        and memory/runtime optimization (14.89 GiB -> 9.91 GiB peak RSS) plus full-theorem Lean 4.35.0-rc2
+        assembly by Eonwoo Yoo (@yooeonwoo, GPT-6.2 Astra + Gemini 4 Neon, OMA PR #26131).
+      cost:
+        wall_time: "completed on 2026-11-28"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        Human contributors directed problem decomposition, enforced zero-sorry and standard-axiom
+        constraints, optimized kernel certificate verification for CI memory bounds, audited
+        upstream statement fidelity and attribution, and verified the combined theorem.
+  spend_usd: "subscription-based"
+  notes: >-
+    All three components were developed with AI assistance under human direction and verified
+    mechanically by Lean 4, leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
+
+fidelity:
+  divergences: >-
+    The supporting definitions (Arxiv.«2607.27197».potential, HasNondegenerateHessianAt,
+    equilibria) and the theorem type of maxwell_conjecture.variants.three_equal_magnitudes match
+    google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
+    No hypotheses were added, strengthened, or weakened. The only naming difference is that
+    upstream declares the theorem in namespace Arxiv.«2607.27197», whereas Palomar Comparator
+    requires unescaped identifier components in comparator.json theorem_names, so Challenge.lean
+    and Solution.lean declare the compared theorem in namespace MaxwellConjecture (following
+    PALOMAR-2026-11-06-000008).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Eonwoo Yoo (assembly, provenance audit, and packaging)"
+    - "Automated Lean 4 kernel and independent comparator verification"
+  notes: >-
+    Verified mechanically with Lean 4 kernel checks, standard-axiom audit, and Palomar
+    Comparator (Lean, NanoDa, and con-ron). No independent human domain-expert mathematical
+    referee has reviewed the complete assembled proof.
+
+alignment:
+  namespace: "MaxwellConjecture"
+  statements:
+    - source: "Tsai (2015) / FormalConjectures Arxiv/2607.27197/MaxwellConjecture.lean"
+      lean: "MaxwellConjecture.maxwell_conjecture.variants.three_equal_magnitudes"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exact type signature of Arxiv.«2607.27197».maxwell_conjecture.variants.three_equal_magnitudes
+        from FormalConjectures/Arxiv/2607.27197/MaxwellConjecture.lean at commit
+        f606af160664c5a10952e9a957b100a1cd45bbeb; proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, statement definitions
+  from Google DeepMind's Formal Conjectures repository (Apache-2.0), and collaborative proof
+  contributions via Open Math Agents (lefttosolve2/open-math-agents): Brandon Yee (@brandonyee-cs,
+  PR #4101), Pedro Bessa (@nijv, PR #18825), and Eonwoo Yoo (@yooeonwoo, PR #26131).
