@@ -1,5 +1,7 @@
 # Maxwell's Conjecture for Three Point Charges of Equal Magnitudes (Tsai 2015) — Lean 4 Proof
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24642432.svg)](https://doi.org/10.5281/zenodo.24642432)
+
 A complete, sorry-free Lean 4 / Mathlib formalization of **Ya-Lun Tsai's theorem (2015)** for Maxwell's conjecture in the case of three point charges of equal magnitudes:
 
 > For any three distinct point charges $a_0, a_1, a_2 \in \mathbb{R}^3$ with nonzero strengths satisfying $|q_0| = |q_1| = |q_2|$, if every critical point of the Coulomb potential $V(x) = \sum_{j=0}^{2} \frac{q_j}{\|x - a_j\|}$ is non-degenerate, then there are at most $(3 - 1)^2 = 4$ equilibria.
