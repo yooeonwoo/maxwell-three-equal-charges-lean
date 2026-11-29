@@ -1,0 +1,46 @@
+{
+  "title": "Maxwell's Conjecture for Three Point Charges of Equal Magnitudes (Tsai 2015) in Lean 4",
+  "description": "<p>A complete, sorry-free Lean 4 / Mathlib formalization proving Ya-Lun Tsai's 2015 theorem for Maxwell's conjecture in the case of three point charges of equal magnitudes in R^3: for any three distinct point charges a_0, a_1, a_2 in R^3 with nonzero strengths satisfying |q_0| = |q_1| = |q_2|, if every critical point of the Coulomb potential V(x) = sum_j q_j / ||x - a_j|| is non-degenerate, then there are at most (3 - 1)^2 = 4 equilibria. The general Maxwell conjecture for n &gt;= 5 is false (Arathoon, Ball, and Kvalheim 2026); this repository proves only the three-equal-magnitude case matching Arxiv.«2607.27197».maxwell_conjecture.variants.three_equal_magnitudes from google-deepmind/formal-conjectures verbatim. The complete proof combines three modular components developed via Open Math Agents: (1) the 3D-to-planar reduction and collinear bound by Brandon Yee (@brandonyee-cs, PR #4101), (2) the mixed-sign planar bound (ratio 1:1:-1) via a proper local-diffeomorphism covering map by Pedro Bessa (@nijv, PR #18825), and (3) the equal-sign planar bound (ratio 1:1:1) via a degree-34 eliminant polynomial, 109 integer Bernstein sign certificates, and Descartes' rule of signs by Eonwoo Yoo (@yooeonwoo, PR #26131), assembled and verified on Lean 4.35.0-rc2 using only the three standard Lean axioms.</p>\n<p>Palomar registry record: <a href=\"https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000045&amp;version=1\">PALOMAR-2026-11-28-000045</a> (version 1), registered at source commit <code>8ae2b144314f7530c4a6aa45d1d83a80c4c23601</code>. Release v1.0.0 adds only the citation metadata files (.zenodo.json, CITATION.cff) on top of that commit; the Lean sources are unchanged.</p>\n<p>Classification: arXiv math-ph, math.AP, math.AG; MSC2020 31B05, 78A30, 14P10.</p>\n<p>Sources: Ya-Lun Tsai, “Maxwell's conjecture on three point charges with equal magnitudes” (https://doi.org/10.1016/j.physd.2015.07.007) [adapted]; Philip Arathoon, Gavin Ball, Matthew D. Kvalheim, “The Maxwell Conjecture is False” (https://arxiv.org/abs/2607.27197) [background]; Andrei Gabrielov, Dmitry Novikov, Boris Shapiro, “Mystery of point charges” (https://doi.org/10.1112/plms/pdm012) [background]; James Clerk Maxwell, “A Treatise on Electricity and Magnetism” [background].</p>\n<p>Developed with AI assistance under human direction; models, tooling and contributor roles are documented in the automation section of formalization.yaml and in the README.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Yoo, Eonwoo",
+      "orcid": "0009-0007-9145-8904"
+    },
+    {
+      "name": "Bessa, Pedro"
+    },
+    {
+      "name": "Yee, Brandon"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "formalized mathematics",
+    "Maxwell's conjecture",
+    "point charges",
+    "potential theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.1016/j.physd.2015.07.007",
+      "relation": "isDerivedFrom"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2607.27197",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://doi.org/10.1112/plms/pdm012",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000045&version=1",
+      "relation": "isDescribedBy"
+    }
+  ]
+}
